@@ -1,17 +1,14 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/chrome/SiteHeader";
+import { VisitedPath } from "@/components/chrome/VisitedPath";
 
 const CORNER = "absolute size-6 border-accent md:size-9";
 
-export default function NotFound() {
-    const pathname = usePathname();
+export const metadata = { title: "Page not found" };
 
+export default function NotFound() {
     return (
         <main className="relative flex h-svh flex-col">
-            <title>Page not found — ADQ Media</title>
             <SiteHeader position="static" />
             <div className="relative mx-5 mb-5 flex flex-1 items-center justify-center overflow-hidden bg-surface md:mx-10 md:mb-10">
                 <div
@@ -32,7 +29,7 @@ export default function NotFound() {
                     <span className="tabular-nums text-text">00:00:00:00</span>
                 </div>
                 <div className="label absolute bottom-8 left-8 max-w-[60%] truncate text-text-muted md:bottom-14 md:left-14">
-                    Lost frame · <span className="text-text">{pathname}</span>
+                    Lost frame · <span className="text-text"><VisitedPath /></span>
                 </div>
                 <div className="label absolute bottom-8 right-8 text-text-muted md:bottom-14 md:right-14">Err 404</div>
 

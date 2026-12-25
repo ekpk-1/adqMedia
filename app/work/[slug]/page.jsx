@@ -13,7 +13,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const project = await getProject(slug);
-    if (!project) return {};
+    if (!project) return { title: "Page not found" };
     const description =
         project.info?.lead ??
         `${project.title}: ${project.contents}. ${project.category === "commercial" ? `Commercial work for ${project.client.name}` : "Creative work"} by ADQ Media, Melbourne.`;
