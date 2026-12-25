@@ -15,7 +15,6 @@
     --fg-muted: var(--dark-text-muted);
     --line: var(--dark-line);
     --scrim: var(--dark-scrim);
-    color-scheme: dark;
 
     --red: #bf1e2e;
     --red-bright: #d93241;
@@ -60,6 +59,8 @@
 
 @layer base {
     html {
+        /* In a layer so Sanity's own color-scheme wins in /studio. Outside one, it broke the Studio's light theme. */
+        color-scheme: dark;
         background: var(--bg);
         color: var(--fg);
         -webkit-font-smoothing: antialiased;
