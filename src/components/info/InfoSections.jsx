@@ -10,7 +10,6 @@ const LANE = "md:w-[30%] md:shrink-0 xl:w-[460px]";
 export function InfoHero({ statement, facts }) {
     return (
         <section className="flex flex-col gap-10 px-5 pb-16 pt-[104px] md:gap-16 md:px-10 md:pb-24 md:pt-[120px]">
-            <span className="label text-text-muted">Info</span>
             <h1 className="max-w-[1180px] text-[44px] font-medium leading-[46px] tracking-[-0.04em] md:text-[clamp(56px,6.7vw,96px)] md:leading-[1]">
                 {statement}
             </h1>
