@@ -101,13 +101,13 @@ export function ServicesSection({ services }) {
     );
 }
 
-export function ClientsSection({ clients }) {
+export function ClientsSection({ clients, heading = "Who we've shot for." }) {
     return (
         <section id="clients" className="flex flex-col pb-20 md:pb-[144px]">
             <div className="flex flex-col gap-8 px-5 pb-10 md:flex-row md:gap-0 md:px-10 md:pb-14">
                 <SectionLabel number="03" label="Clients" />
                 <div className="flex min-w-0 flex-1 items-end justify-between gap-6">
-                    <h2 className={TITLE}>Who we&apos;ve shot for.</h2>
+                    <h2 className={TITLE}>{heading}</h2>
                     <span className="label shrink-0 text-text-muted">{clients.length} clients</span>
                 </div>
             </div>
@@ -121,7 +121,7 @@ const handleFor = (social) => {
     return `${social.label} @${handle}`;
 };
 
-export function ContactBand({ intro, email, phone, socials, location, services, projectTitles }) {
+export function ContactBand({ intro, email, phone, socials, location, services, projectTitles, formCopy }) {
     return (
         <section id="contact" className="flex flex-col gap-14 bg-background px-5 pb-8 pt-20 text-text md:gap-24 md:px-10 md:pb-14 md:pt-[144px]">
             <div className="flex flex-col gap-8 md:flex-row md:gap-0">
@@ -151,7 +151,7 @@ export function ContactBand({ intro, email, phone, socials, location, services, 
                     </div>
                 </div>
                 <div className="min-w-0 flex-1">
-                    <ContactForm services={services} projectTitles={projectTitles} />
+                    <ContactForm services={services} projectTitles={projectTitles} {...formCopy} />
                 </div>
             </div>
             <footer className="mt-4 flex flex-col gap-6 border-t border-line pt-6 md:mt-12 md:flex-row md:items-end md:justify-between">

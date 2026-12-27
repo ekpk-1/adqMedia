@@ -5,7 +5,11 @@ import { useEffect, useState } from "react";
 const fieldClass =
     "w-full bg-transparent text-[20px] leading-7 text-text outline-none placeholder:text-text/35 md:text-subhead";
 
-export function ContactForm({ services, projectTitles }) {
+export function ContactForm({
+    services,
+    projectTitles,
+    directLine = "Goes straight to Alex",
+}) {
     const [status, setStatus] = useState("idle");
     const [error, setError] = useState(null);
     const [service, setService] = useState(null);
@@ -110,7 +114,7 @@ export function ContactForm({ services, projectTitles }) {
 
             <div className="flex flex-col-reverse gap-5 md:flex-row md:items-center md:justify-between">
                 <p className="label text-text-muted" aria-live="polite">
-                    {status === "error" ? <span className="text-accent">{error}</span> : "Goes straight to Alex"}
+                    {status === "error" ? <span className="text-accent">{error}</span> : directLine}
                 </p>
                 <button type="submit" disabled={status === "sending"} className="btn btn-accent viewfinder w-full md:w-auto">
                     {status === "sending" ? "Sending…" : "Send enquiry"}

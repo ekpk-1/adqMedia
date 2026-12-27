@@ -2,12 +2,14 @@ import localFont from "next/font/local";
 import { Bebas_Neue } from "next/font/google";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
+import { CopySwitch } from "@/components/chrome/CopySwitch";
 import { MenuOverlay } from "@/components/chrome/MenuOverlay";
 import { ScreenCorners } from "@/components/chrome/ScreenCorners";
 import { MenuProvider } from "@/components/providers/MenuProvider";
 import { VideoModalProvider } from "@/components/providers/VideoModalProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { getProjects, getSiteSettings } from "@/content/repository";
+import { COPY_COOKIE } from "@/content/copyPreview";
+import { getCopyShowing, getProjects, getSiteSettings } from "@/content/repository";
 import { bootScript } from "@/lib/theme";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -38,6 +40,7 @@ export const viewport = {
 
 export default async function RootLayout({ children }) {
     const settings = await getSiteSettings();
+    const copyShowing = await getCopyShowing();
     const { isEnabled: preview } = await draftMode();
     return (
         <html lang="en-AU" className={`${satoshi.variable} ${bebas.variable}`} suppressHydrationWarning>
@@ -58,6 +61,7 @@ export default async function RootLayout({ children }) {
                         />
                     </VideoModalProvider>
                 </MenuProvider>
+                {copyShowing ? <CopySwitch cookieName={COPY_COOKIE} showing={copyShowing} /> : null}
                 {preview ? <VisualEditing /> : null}
             </body>
         </html>

@@ -29,7 +29,7 @@ export default async function InfoPage() {
             <InfoStill still={info.still} />
             <AboutSection lead={info.aboutLead} body={info.aboutBody} />
             <ServicesSection services={settings.services} />
-            <ClientsSection clients={await getClients()} />
+            <ClientsSection clients={await getClients()} heading={settings.clientsHeading} />
             <ContactBand
                 intro={info.contactIntro}
                 email={settings.email}
@@ -38,6 +38,7 @@ export default async function InfoPage() {
                 location={settings.location}
                 services={SERVICE_CHOICES}
                 projectTitles={projectTitles}
+                formCopy={settings.formCopy}
             />
         </main>
     );
