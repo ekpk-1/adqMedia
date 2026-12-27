@@ -22,6 +22,7 @@ scripts/.sanity-migrate-cache.json
 # Notes and reference images stay on this machine.
 /docs/
 /design/
+/copy-facts.md
 
 # Editor directories and files
 .vscode/*
