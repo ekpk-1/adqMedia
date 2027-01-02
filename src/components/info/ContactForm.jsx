@@ -1,6 +1,8 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useEffect, useState } from "react";
+import { ENQUIRY_EVENT, enquiryProperties } from "@/lib/analytics";
 
 const fieldClass =
     "w-full bg-transparent text-[20px] leading-7 text-text outline-none placeholder:text-text/35 md:text-subhead";
@@ -42,6 +44,8 @@ export function ContactForm({
             const body = await response.json().catch(() => ({}));
             if (!response.ok || !body.ok) throw new Error(body.error ?? "Couldn't send that just now.");
             setStatus("sent");
+            const properties = enquiryProperties(payload);
+            if (properties) track(ENQUIRY_EVENT, properties);
         } catch (sendError) {
             setError(sendError.message);
             setStatus("error");

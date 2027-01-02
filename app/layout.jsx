@@ -5,6 +5,7 @@ import { VisualEditing } from "next-sanity/visual-editing";
 import { CopySwitch } from "@/components/chrome/CopySwitch";
 import { MenuOverlay } from "@/components/chrome/MenuOverlay";
 import { ScreenCorners } from "@/components/chrome/ScreenCorners";
+import { SiteAnalytics } from "@/components/chrome/SiteAnalytics";
 import { MenuProvider } from "@/components/providers/MenuProvider";
 import { VideoModalProvider } from "@/components/providers/VideoModalProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
@@ -62,7 +63,7 @@ export default async function RootLayout({ children }) {
                     </VideoModalProvider>
                 </MenuProvider>
                 {copyShowing ? <CopySwitch cookieName={COPY_COOKIE} showing={copyShowing} /> : null}
-                {preview ? <VisualEditing /> : null}
+                {preview ? <VisualEditing /> : <SiteAnalytics />}
             </body>
         </html>
     );
